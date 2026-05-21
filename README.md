@@ -3,6 +3,11 @@
 ## Introduction
 This project uses historical Bitcoin price data to build and compare two prediction models: ARIMA and LSTM. The goal is to evaluate the performance of each model on a real dataset and compare them using quantitative metrics such as MAE, RMSE, and MAPE.
 
+## Forecast Comparison
+The chart below shows the forecast comparison between the actual Bitcoin closing prices and the predicted values from the ARIMA and LSTM models.
+
+![Forecast Comparison](README_forecast_comparison.png)
+
 ## Main Content
 - Preprocessing Bitcoin historical price data
 - Time series analysis and stationarity testing using ADF
@@ -12,14 +17,14 @@ This project uses historical Bitcoin price data to build and compare two predict
 - Displaying forecast results and evaluating performance
 
 ## Data Used
-The main dataset is currently available in the following folders:
+The main dataset used in the notebook is:
 - `Bitcoin_Historical_Data_Reversed.csv`
-- `Bitcoin_Historical Data3.csv`
+
+Other available files in the workspace are:
+- `Bitcoin Historical Data3.csv`
 - `bitcoin_ticker.csv`
 - `bitcoin_USD_close_data-2017-02-09_2018-02-09.csv`
 - `bitcoin_USD_close_data-2017-02-16_2018-02-16.csv`
-
-In the notebook, the main data is The file used is `Bitcoin_Historical_Data_Reversed.csv`.
 
 ## System Requirements
 - Python 3.8+ (or equivalent)
@@ -42,21 +47,14 @@ pip install pandas numpy matplotlib statsmodels scikit-learn keras tensorflow```
 1. Activate the virtual environment if available:
 
 - Windows PowerShell:
-
 ```powershell
-
 .\.venv\Scripts\Activate.ps1
-
 ```
 - Windows CMD:
-
 ```cmd
-
 .\.venv\Scripts\activate.bat
-
 ```
 2. Open the notebook `BTC Prediction - LSTM - ARIMA.ipynb` using Jupyter or VS Code.
-
 3. Run the cells in the notebook sequentially.
 
 ## Notebook Description
@@ -71,17 +69,19 @@ The `BTC Prediction - LSTM - ARIMA.ipynb` notebook includes the following sectio
 8. Forecasting using LSTM and comparing with actual prices
 9. Calculating performance indicators: MAE, RMSE, MAPE
 
-## Performance Evaluation Indicators
-The notebook has calculated and compared the following indicators for both models:
-- `MAE` (Mean Absolute Error)
-- `RMSE` (Root Mean Squared Error)
-- `MAPE` (Mean Absolute Percentage Error)
+## Performance Evaluation Results
+The notebook comparison results for the final run are:
 
-## Note
-- The data in the notebook is being truncated for the last 7 days for forecasting and out-of-sample testing.
+| Model  | MAE       | RMSE      | MAPE     |
+|--------|-----------|-----------|----------|
+| ARIMA  | 931.29    | 1240.17   | 1.38%    |
+| LSTM   | 1084.11   | 1107.07   | 1.60%    |
 
+From these results, the ARIMA model shows a lower MAE and MAPE, while the LSTM model has a slightly lower RMSE.
+
+## Notes
+- Forecasting is performed on the last 7 days of the series as an out-of-sample test.
 - The current LSTM model uses a simple structure with 1 LSTM layer and 1 output node.
-
 - Consider adjusting hyperparameters and preprocessing formulas for better optimization when applied to real-world data.
 
 ## Suggestions for Extension
